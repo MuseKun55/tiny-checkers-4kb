@@ -1,17 +1,14 @@
-# tiny-checkers-4kb
+# tiny-checkers-4kb — hybrid
 
-[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/MuseKun55/tiny-checkers-4kb/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/MuseKun55/tiny-checkers-4kb/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+A 4 KB Python checkers engine (English draughts).
 
-A 4 KB Python checkers engine (English draughts): negamax alpha-beta with iterative deepening to a fixed node budget, a transposition table, capture-only quiescence, and a material plus piece-square evaluation — all in a single `main.py` of 3,436 bytes. It plays the make.fun house ladder through the env, deterministically (fixed node count, no wall clock).
+Hybrid build: the bitboard / PVS search / node-bank base of the from-scratch
+redesign, with the evaluation function ported faithfully from the tuned
+list-based engine (man 100 with rank/centre/back-rank terms, king 300 minus
+centre distance, endgame king hunt over all king–piece pairs, material-lead
+term, and the (22−Z)/24 shrink on capture-free lines, using the engine's own
+tracked piece-count/no-capture counters exactly as the original did).
 
-## Run it
-
-```sh
-MAKEFUN_ENV_URL=http://localhost:8080 python3 main.py
-```
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
+The committed main.py is a packed form (zlib raw deflate + base85,
+self-extracting); the readable source it was packed from is kept with the
+build notes outside this repository snapshot.
